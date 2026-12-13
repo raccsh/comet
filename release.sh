@@ -21,19 +21,21 @@ done
 rm -rf dist
 mkdir -p dist
 
-# target: build.sh flag | artifact name
-for spec in "=linux-amd64" "-i386=linux-386" "-arm=linux-arm" "-arm64=linux-arm64"; do
-	flag=${spec%%=*}
-	art=${spec#*=}
+# target: build.sh flag | binary it produces | artifact name
+# (build.sh names the output: comet, comet32, comet-arm, comet-arm64)
+for spec in "=comet=linux-amd64" "-i386=comet32=linux-386" "-arm=comet-arm=linux-arm" "-arm64=comet-arm64=linux-arm64"; do
+	IFS='=' read -r flag bin art <<EOF
+$spec
+EOF
 	echo "--- $art"
 	./build.sh $flag
 	dir="comet-$TAG-$art"
 	mkdir -p "dist/$dir"
-	cp comet "dist/$dir/comet"
+	cp "$bin" "dist/$dir/comet"
 	cp README.md "dist/$dir/README.md"
 	tar -czf "dist/comet-$TAG-$art.tar.gz" -C dist "$dir"
 	rm -rf "dist/$dir"
-	rm comet
+	rm "$bin"
 done
 
 cd dist

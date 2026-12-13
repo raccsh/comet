@@ -2,9 +2,11 @@
 
 ## What this is
 
-comet (v0.3.1) - a tiny terminal journal app for ONE dedicated, very old
-laptop (32-bit friendly). Plain-text entry files, tar backups, YAML config,
-Bubble Tea menu TUI. The project's prime directive is DATA SAFETY: this app
+comet (v0.3.1) - a tiny terminal journal app for a single dedicated,
+low-spec machine (32-bit friendly; the original target is a very old
+laptop, but any old netbook/SBC works). Plain-text entry files, tar
+backups, YAML config, Bubble Tea menu TUI. The project's prime directive
+is DATA SAFETY: this app
 holds a person's journal. Anything that risks data loss is a bug worse than
 any feature request.
 
@@ -84,30 +86,22 @@ any feature request.
   05 = second), e.g. "2006-01-02_1504" -> "2026-12-13_0933".
   parseRendered has no length pre-check on purpose (variable-width formats).
 - The whole tree is pure ASCII (checked). UI strings avoid arrow glyphs;
-  help lines say "up/dn", "enter", "q" - the laptop may be a raw console.
+  help lines say "up/dn", "enter", "q" - the target may be a raw console
+  with no fancy font or terminal emulator.
 
 ## Build / test
 
 - ./build.sh - CGO_ENABLED=0, go vet, go test, builds ./comet
-- ./build.sh -i386 - linux/386 build -> ./comet32 (target machine is old;
+- ./build.sh -i386 - linux/386 build -> ./comet32 (targets are old machines;
   pure Go, static, no glibc)
-- THERE IS NO GO TOOLCHAIN IN THIS SANDBOX. Structural checks here
-  (python byte reads, grep) cannot catch compile errors like missing
-  imports - gen.go shipped once with `undefined: tui` because of that.
-  Every change must be compile-verified by the user on the laptop.
-- Tool echo of long outputs in this workspace is sometimes torn/duplicated;
-  after any edit, verify file state with python byte reads, not by
-  trusting the echoed command output.
-
-## Sync discipline (workspace vs laptop)
-
-- This workspace is where the AI edits; the LAPTOP is the only machine with
-  a Go toolchain and is the build/test machine.
-- There is no git repo yet (highest-value pending item). Manual sync does
-  not propagate file deletions - deleted files keep resurrecting on the
-  laptop. Confirm deletions explicitly on both sides.
-- go.mod/go.sum: edited by tidy on the laptop and synced back. Never
-  hand-edit.
+- If you (the agent) have no Go toolchain available, say so explicitly.
+  Structural checks (grep, byte reads) cannot catch compile errors like
+  missing imports - gen.go once shipped with `undefined: tui` because of
+  that. Every change must be compile-verified by running build.sh
+  (vet + tests) on a machine that has Go.
+- The deployment target never builds anything; it gets a static binary
+  (e.g. comet32). That is why the project cross-builds for old/weird
+  archs: any old SBC or netbook can become a typewriter.
 
 ## Nix
 
@@ -144,11 +138,14 @@ items_align, menu.horizontal_align / menu.vertical_align.
 
 ## Status / pending
 
-- v0.3.1. Working: full feature set, tests (config, journal, backup,
-  generator), showcase GIF.
-- Pending: LICENSE file (blocking publish), git init (blocking sync sanity),
-  first verified 386 build + go vet run on the laptop, go mod tidy after any
-  go.mod hand-edit.
+- v0.3.1. Published on GitHub (raccsh/comet), tag v0.3.1. Working: full
+  feature set, tests (config, journal, backup, generator), showcase GIF.
+- Done: LICENSE (GPL-3.0-only), git repo + push, module path
+  github.com/raccsh/comet, 386 build + vet + tests verified (release.sh
+  run), installer (install.sh) + release.sh.
+- Pending: finish first release upload (gh release create) if not done,
+  verify install.sh against the real release, arm/arm64 test runs need
+  qemu-user (skipped otherwise), go mod tidy after any go.mod hand-edit.
 - Known accepted limitations: no file locking (single user), no backup
   restore command, backup.List not in any UI, `~` not expanded in
   hand-written configs (the generator writes absolute paths).

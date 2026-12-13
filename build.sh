@@ -27,7 +27,24 @@ env CGO_ENABLED=0 $ARCH_ARG go build -trimpath -ldflags="-s -w" -o "$OUT" .
 echo "running vet..."
 env CGO_ENABLED=0 $ARCH_ARG go vet ./...
 
-echo "running tests with the same architecture..."
-env CGO_ENABLED=0 $ARCH_ARG go test ./...
+# Tests must be *executable* on this host to run. Native and linux/386 work
+# (x86_64 CPUs run i386 code natively); other targets need qemu-user.
+RUN_TESTS=yes
+TEST_EXEC=""
+hostarch=$(go env GOHOSTARCH)
+case "${ARCH_ARG#GOARCH=}" in
+  "") ;;
+  386) [ "$hostarch" = "amd64" ] || RUN_TESTS=no ;;
+  arm) if command -v qemu-arm >/dev/null 2>&1; then TEST_EXEC="-exec qemu-arm"; else RUN_TESTS=no; fi ;;
+  arm64) if command -v qemu-aarch64 >/dev/null 2>&1; then TEST_EXEC="-exec qemu-aarch64"; else RUN_TESTS=no; fi ;;
+esac
+
+if [ "$RUN_TESTS" = yes ]; then
+  echo "running tests with the same architecture..."
+  # shellcheck disable=SC2086
+  env CGO_ENABLED=0 $ARCH_ARG go test $TEST_EXEC ./...
+else
+  echo "tests skipped for this target (test binaries cannot execute here; install qemu-user to run them)"
+fi
 
 echo "done: $OUT"

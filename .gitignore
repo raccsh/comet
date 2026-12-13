@@ -4,6 +4,9 @@
 /comet-arm
 /comet-arm64
 
+# release.sh staging (wiped and rebuilt on every release)
+/dist/
+
 # nix build symlink
 /result
 
