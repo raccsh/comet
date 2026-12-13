@@ -6,7 +6,7 @@ import (
 	"strings"
 	"testing"
 
-	"comet/internal/config"
+	"github.com/raccsh/comet/internal/config"
 )
 
 func TestGenerateDefaultsOnEOF(t *testing.T) {

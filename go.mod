@@ -1,4 +1,4 @@
-module comet
+module github.com/raccsh/comet
 
 go 1.22
 

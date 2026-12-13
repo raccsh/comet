@@ -15,8 +15,8 @@ import (
 	"strings"
 	"time"
 
-	"comet/internal/config"
-	"comet/internal/tui"
+	"github.com/raccsh/comet/internal/config"
+	"github.com/raccsh/comet/internal/tui"
 )
 
 // generateConfig walks the user through every option and writes the result

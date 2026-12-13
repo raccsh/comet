@@ -14,10 +14,10 @@ import (
 
 	tea "github.com/charmbracelet/bubbletea"
 
-	"comet/internal/backup"
-	"comet/internal/config"
-	"comet/internal/journal"
-	"comet/internal/tui"
+	"github.com/raccsh/comet/internal/backup"
+	"github.com/raccsh/comet/internal/config"
+	"github.com/raccsh/comet/internal/journal"
+	"github.com/raccsh/comet/internal/tui"
 )
 
 const usage = `comet - a tiny journal for one dedicated laptop

@@ -14,7 +14,7 @@ import (
 	"sync"
 	"time"
 
-	"comet/internal/config"
+	"github.com/raccsh/comet/internal/config"
 )
 
 // Widget is one bar item.

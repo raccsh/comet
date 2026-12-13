@@ -30,6 +30,21 @@ comet -v                   # print version
 
 Config lives at `~/.config/comet/config.yaml`, override with `-c PATH` / `--config PATH`. See `config.example.yaml` for all fields (data path, backup path, editor, pager, network config program, entry file extension, filename format, bar items and alignment, menu placement). Unknown keys are rejected at startup, so a typo like `filename_fromat` fails loudly instead of silently renaming your future entries. Leave `editor` empty to fall back to `$EDITOR`; whichever way it is set, it must resolve at startup.
 
+## Install
+
+```
+go install github.com/raccsh/comet@v0.3.1      # has a Go toolchain: builds from the tagged source
+nix profile install github:raccsh/comet        # NixOS: the flake is the package
+```
+
+No Go toolchain? Download a release tarball, verify it, and install the (static, libc-free) binary - or let the installer do exactly that:
+
+```
+curl -fsSL https://raw.githubusercontent.com/raccsh/comet/v0.3.1/install.sh | sh
+```
+
+The cautious way, which the installer automates anyway: download `install.sh`, read it (it is short), run `sh install.sh`. It downloads the tarball plus `SHA256SUMS`, verifies the checksum before anything is executed, and installs to `~/.local/bin` (override with `COMET_INSTALL`). It replaces only its own previous binary; your journal data is never touched. Then generate a config: `comet -g`.
+
 `comet -g [PATH]` walks you through every option, one question each, Enter for the default, and writes a fully commented YAML config. It refuses to overwrite an existing file. Generated paths are absolute; a hand-written `~` inside the YAML is *not* expanded.
 
 ## Entry files

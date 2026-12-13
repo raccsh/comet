@@ -9,10 +9,10 @@ import (
 
 	"github.com/charmbracelet/bubbletea"
 
-	"comet/internal/backup"
-	"comet/internal/bar"
-	"comet/internal/config"
-	"comet/internal/journal"
+	"github.com/raccsh/comet/internal/backup"
+	"github.com/raccsh/comet/internal/bar"
+	"github.com/raccsh/comet/internal/config"
+	"github.com/raccsh/comet/internal/journal"
 )
 
 // Version is the app version. It is shown in the menu title and printed

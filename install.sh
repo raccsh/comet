@@ -3,16 +3,16 @@
 # Never touches journal data; the only file it ever replaces is its own
 # previous binary. Usage:
 #
-#   curl -fsSL https://raw.githubusercontent.com/USER/comet/vTAG/install.sh | sh
+#   curl -fsSL https://raw.githubusercontent.com/raccsh/comet/vTAG/install.sh | sh
 #   ...or download and read it first, then:  sh install.sh [TAG]
 #
 # Env overrides:
-#   COMET_REPO    default USER/comet
+#   COMET_REPO    default raccsh/comet
 #   COMET_INSTALL target dir, default ~/.local/bin
 
 set -eu
 
-REPO="${COMET_REPO:-USER/comet}"
+REPO="${COMET_REPO:-raccsh/comet}"
 PREFIX="${COMET_INSTALL:-$HOME/.local/bin}"
 TAG="${1:-latest}"
 

@@ -6,7 +6,7 @@ import (
 	"testing"
 	"time"
 
-	"comet/internal/config"
+	"github.com/raccsh/comet/internal/config"
 )
 
 func TestFmtDur(t *testing.T) {

@@ -16,7 +16,7 @@ import (
 	"strings"
 	"time"
 
-	"comet/internal/config"
+	"github.com/raccsh/comet/internal/config"
 )
 
 // Create writes journal-<timestamp>.tar of everything inside cfg.DataPath

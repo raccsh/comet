@@ -21,7 +21,7 @@ import (
 
 	"github.com/charmbracelet/bubbletea"
 
-	"comet/internal/config"
+	"github.com/raccsh/comet/internal/config"
 )
 
 // Entry is one journal entry file.

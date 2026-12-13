@@ -7,7 +7,7 @@ import (
 	"testing"
 	"time"
 
-	"comet/internal/config"
+	"github.com/raccsh/comet/internal/config"
 )
 
 func testCfg(t *testing.T, format, ext string) config.Config {
