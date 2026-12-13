@@ -1,0 +1,24 @@
+# demo config for the VHS showcase - relative paths, run from the showcase/ dir
+data_path: demo-data
+backup_path: demo-bk
+
+# editor: config value first, $EDITOR fallback; must resolve on PATH
+editor: vim
+
+pager: ""
+
+# empty = no "Network settings" menu entry in the demo
+network_config: ""
+
+file_extension: txt
+filename_format: "2006-01-02_1504"
+
+bar:
+  enabled: true
+  items: [battery, wifi, time, sessiontime, up, sysusage]
+  refresh: 2s
+  items_align: left
+
+menu:
+  horizontal_align: center
+  vertical_align: center

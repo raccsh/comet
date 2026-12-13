@@ -1,0 +1,36 @@
+# comet test config - points at the seeded ./data and ./bk folders
+# copy to ~/.config/comet/config.yaml or run with --config config.test.yaml
+
+# where entries live, a directory path
+data_path: ./data
+# where backups go, a directory path (must differ from data_path)
+backup_path: ./bk
+# editor, writes the entries: vim, nano, ed, ... (empty = use $EDITOR)
+editor: nano
+# pager: lenient (config -> $PAGER -> less -> cat)
+pager: ""
+# network config program for the menu, e.g. nmtui, iwctl
+# empty = no network menu entry
+network_config: nmtui
+# extension for new entries; blank = none, e.g. txt, md
+file_extension: txt
+# go time layout: write the shape you want using the reference date
+# (2006 = year, 01 = month, 02 = day, 15 = hour, 04 = minute)
+# "2006-01-02_1504" -> 2026-12-13_0933
+# full table: https://pkg.go.dev/time#Time.Format
+filename_format: "2006-01-02_1504"
+
+bar:
+  enabled: true
+  # items: battery, wifi, time, sysusage, up, sessiontime
+  items: [battery, wifi, time, sysusage, up, sessiontime]
+  refresh: 2s
+  # where the items sit in the strip: left, center or right
+  items_align: left
+
+# where the menu block sits on screen
+menu:
+  # horizontal_align: left, center or right
+  horizontal_align: center
+  # vertical_align: top, center or bottom
+  vertical_align: center

@@ -1,0 +1,52 @@
+# comet - example config
+# Copy to ~/.config/comet/config.yaml and edit.
+# The editor writes the entries: config value first, $EDITOR as fallback.
+# It must resolve at startup, whichever way it is set.
+# The pager is lenient: config -> $PAGER -> less -> cat.
+
+# Where entries are read from and written to. Created if missing.
+data_path: /home/user/journal
+
+# Where timestamped .tar backups are written. Must differ from data_path.
+backup_path: /home/user/backups
+
+# Editor used for new entries and continuing today's entry.
+editor: vim
+
+# Optional pager override for reading entries.
+pager: ""
+
+# Optional network configuration program, e.g. nmtui or iwctl.
+# Shows a "Network settings" menu entry when set; empty hides it.
+network_config: nmtui
+
+# Extension for new entries. Empty string = no extension at all.
+file_extension: txt
+
+# Filename layout for new entries (go time layout).
+# Write the shape you want using the reference date:
+#   2006 = year   01 = month   02 = day
+#   15 = hour     04 = minute  05 = second
+# Examples:
+#   "2006-01-02_1504"  ->  2026-12-13_0933
+#   "02-01-2006"       ->  13-12-2026
+#   "2006-Jan-02"      ->  2026-Dec-13
+# Full table: https://pkg.go.dev/time#Time.Format
+# Rendered names must be single path segments: no "/" and no "..".
+filename_format: "2006-01-02_1504"
+
+# Status bar shown at the top of the menu. Items: battery, wifi, time,
+# sysusage, up (system uptime), sessiontime (time in this comet session).
+bar:
+  enabled: true
+  items: [battery, wifi, time, sysusage]
+  refresh: 2s
+  # where the items sit in the strip: left, center or right
+  items_align: left
+
+# Where the menu block sits on screen.
+menu:
+  # horizontal_align: left, center or right
+  horizontal_align: center
+  # vertical_align: top, center or bottom
+  vertical_align: center

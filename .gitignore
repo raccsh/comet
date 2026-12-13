@@ -1,0 +1,22 @@
+# build.sh artifacts
+/comet
+/comet32
+/comet-arm
+/comet-arm64
+
+# nix build symlink
+/result
+
+# nix dev-shell / go caches
+.direnv/
+
+# runtime dirs (created by comet; test config points at ./data and ./bk)
+/data/
+/bk/
+
+# showcase leftovers (the tape recreates demo-data from demo-seed each run)
+/showcase/demo-bk/
+/showcase/demo-data/
+
+# editor / OS noise
+*~
